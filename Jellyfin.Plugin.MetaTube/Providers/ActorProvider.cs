@@ -40,7 +40,10 @@ public class ActorProvider : BaseProvider, IRemoteMetadataProvider<Person, Perso
         {
             Item = new Person
             {
-                Name = m.Name,
+                // Keep the name the server gave this person. Credits are matched by name, so
+                // taking the provider's name (e.g. without an alias in brackets) hides the person
+                // from every movie that credits them. Jellyfin's own TMDb provider does the same.
+                Name = info.Name,
                 PremiereDate = m.Birthday.GetValidDateTime(),
                 ProductionYear = m.Birthday.GetValidYear(),
                 Overview = FormatOverview(m)
